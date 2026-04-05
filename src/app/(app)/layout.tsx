@@ -22,7 +22,7 @@ export default async function AppLayout({
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <TopNav userEmail={user.email} userName={user.user_metadata?.full_name} />
+        <TopNav userEmail={user.email} userName={user.user_metadata?.full_name} userId={user.id} />
         <main className="flex-1 p-6">{children}</main>
       </SidebarInset>
     </SidebarProvider>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   KanbanSquare,
@@ -15,6 +16,7 @@ import {
   CalendarDays,
   Users,
 } from "lucide-react";
+import { getUserWorkspaces } from "@/lib/actions/workspace";
 import {
   Sidebar,
   SidebarContent,
@@ -34,9 +36,22 @@ import { ProjectSwitcher } from "./project-switcher";
 export function AppSidebar() {
   const pathname = usePathname();
   const params = useParams<{ workspaceSlug?: string; projectId?: string }>();
+  const [workspaceRole, setWorkspaceRole] = useState<string | null>(null);
 
   const workspaceSlug = params.workspaceSlug;
   const projectId = params.projectId;
+
+  useEffect(() => {
+    if (!workspaceSlug) return;
+    getUserWorkspaces().then((memberships) => {
+      const current = memberships.find(
+        (m) => m.workspace.slug === workspaceSlug,
+      );
+      setWorkspaceRole(current?.role ?? null);
+    });
+  }, [workspaceSlug]);
+
+  const isManager = workspaceRole === "admin" || workspaceRole === "cofounder";
 
   const workspaceBase = workspaceSlug ? `/${workspaceSlug}` : "";
   const projectBase =
@@ -46,9 +61,16 @@ export function AppSidebar() {
     ? [
         { title: "Dashboard", url: workspaceBase, icon: LayoutDashboard, exact: true },
         { title: "Projects", url: `${workspaceBase}/projects`, icon: FolderKanban },
-        { title: "Invoices", url: `${workspaceBase}/invoices`, icon: Receipt },
+        ...(isManager
+          ? [{ title: "Time Overview", url: `${workspaceBase}/time-overview`, icon: Clock }]
+          : []),
+        ...(isManager
+          ? [{ title: "Invoices", url: `${workspaceBase}/invoices`, icon: Receipt }]
+          : []),
         { title: "AI Summaries", url: `${workspaceBase}/summaries`, icon: Sparkles },
-        { title: "Members", url: `${workspaceBase}/settings/members`, icon: Users },
+        ...(isManager
+          ? [{ title: "Members", url: `${workspaceBase}/settings/members`, icon: Users }]
+          : []),
         { title: "Settings", url: `${workspaceBase}/settings`, icon: Settings, exact: true },
       ]
     : [];

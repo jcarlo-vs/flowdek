@@ -15,13 +15,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { signOut } from "@/lib/actions/auth";
+import { ActiveTimer } from "./active-timer";
 
 interface TopNavProps {
   userEmail?: string;
   userName?: string;
+  userId?: string;
 }
 
-export function TopNav({ userEmail, userName }: TopNavProps) {
+export function TopNav({ userEmail, userName, userId }: TopNavProps) {
   async function handleSignOut() {
     await signOut();
   }
@@ -33,8 +35,7 @@ export function TopNav({ userEmail, userName }: TopNavProps) {
 
       <div className="flex-1" />
 
-      {/* Timer placeholder — will show active timer here */}
-      <div id="active-timer-slot" />
+      {userId && <ActiveTimer userId={userId} />}
 
       <Link
         href="/notifications"

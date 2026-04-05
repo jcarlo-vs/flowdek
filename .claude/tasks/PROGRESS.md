@@ -17,7 +17,7 @@
 | 2. Authentication & User Management | **Done** | 2026-03-29 | 2026-03-29 |
 | 3. Workspace & Project Management | **Done** (testing remaining) | 2026-03-29 | 2026-04-05 |
 | 4. Kanban Task Board + Attachments | **Done** (comments, attachments, realtime remaining) | 2026-04-05 | 2026-04-05 |
-| 5. Time Tracking | Not Started | — | — |
+| 5. Time Tracking | **Done** (timesheets remaining) | 2026-04-05 | 2026-04-05 |
 | 6. Daily Reports & Comments | Not Started | — | — |
 | 7. Invoicing | Not Started | — | — |
 | 8. AI-Powered Summaries | Not Started | — | — |
@@ -28,6 +28,21 @@
 ## Changelog
 
 ### 2026-04-05
+- **Phase 5 — Time Tracking:**
+  - Server actions: `clockIn`, `clockOut`, `addManualEntry`, `deleteTimeEntry`, `updateTimeEntryNote`, `getActiveTimer`, `getProjectTimeEntries`.
+  - One active timer per user enforced across all projects.
+  - Duration computed server-side on clock out (minutes).
+  - ActiveTimer component in TopNav — live ticking green badge with stop button, refreshes every 30s.
+  - Time tracking page: clock in/out buttons, entries grouped by date with daily totals, manual entry dialog.
+  - Delete time entries with confirmation.
+  - Workspace-level Time Overview page (`/[workspaceSlug]/time-overview`) — admin/cofounder only.
+  - Date range presets: Today, This Week, This Month, This Year, Custom Range (date pickers).
+  - Filter by member and project, summary cards (total tracked, entries, team members, currently active).
+  - Hours per member breakdown with entry count, sorted by most hours.
+  - Hours per project breakdown with entry count.
+  - Entries grouped by date with daily totals, shows project name per entry.
+  - Admin can delete any team member's time entries.
+  - Sidebar: Time Overview, Invoices, Members links hidden for freelancers (role-aware sidebar).
 - **Phase 4 — Kanban Task Board:**
   - Task CRUD server actions (create, update, delete, move with position normalization).
   - `getBoardData()` query fetches columns + tasks with assignee info.
