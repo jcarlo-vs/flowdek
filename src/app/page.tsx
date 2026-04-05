@@ -65,9 +65,9 @@ export default function LandingPage() {
         <div className="container mx-auto flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-sm font-bold">
-              FH
+              FD
             </div>
-            <span className="text-lg font-semibold">FreelanceHub</span>
+            <span className="text-lg font-semibold">FlowDek</span>
           </div>
           <div className="flex items-center gap-2">
             <Link href="/login" className={buttonVariants({ variant: "ghost" })}>
@@ -169,7 +169,7 @@ export default function LandingPage() {
 
       <footer className="border-t py-8">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} FreelanceHub. All rights reserved.
+          &copy; {new Date().getFullYear()} FlowDek. All rights reserved.
         </div>
       </footer>
     </div>

@@ -3,7 +3,7 @@ import { Plus, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/auth/server";
-import { getWorkspaceBySlug, getWorkspaceMembership, canCreateProject } from "@/lib/permissions";
+import { getWorkspaceBySlug, getWorkspaceMembership, canCreateProject, getAssignedProjectIds } from "@/lib/permissions";
 import { getWorkspaceProjects } from "@/lib/actions/workspace";
 
 export default async function ProjectsPage({
@@ -24,8 +24,15 @@ export default async function ProjectsPage({
   const membership = await getWorkspaceMembership(workspace.id, user.id);
   if (!membership) redirect("/workspaces");
 
-  const projects = await getWorkspaceProjects(workspace.id);
+  const allProjects = await getWorkspaceProjects(workspace.id);
   const canCreate = canCreateProject(membership.role);
+
+  // Freelancers only see projects they're assigned to
+  let projects = allProjects;
+  if (membership.role === "freelancer") {
+    const assignedIds = await getAssignedProjectIds(user.id);
+    projects = allProjects.filter((p) => assignedIds.includes(p.id));
+  }
 
   return (
     <div>

@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/auth/server";
 import { getWorkspaceBySlug, getWorkspaceMembership, canManageMembers } from "@/lib/permissions";
-import { getWorkspaceMembers } from "@/lib/actions/workspace";
+import { getWorkspaceMembers, getWorkspaceProjects } from "@/lib/actions/workspace";
+import { getMemberProjectAssignments } from "@/lib/actions/project";
 import { MembersList } from "./members-list";
 import { InviteForm } from "./invite-form";
 
@@ -24,7 +25,23 @@ export default async function MembersPage({
   if (!membership) redirect("/workspaces");
 
   const members = await getWorkspaceMembers(workspace.id);
+  const projects = await getWorkspaceProjects(workspace.id);
   const isManager = canManageMembers(membership.role);
+
+  // Get project assignments for each freelancer
+  const freelancers = members.filter(
+    (m) => m.role === "freelancer" && m.inviteStatus === "accepted" && m.userId,
+  );
+
+  const assignmentsMap: Record<string, string[]> = {};
+  for (const f of freelancers) {
+    if (f.userId) {
+      assignmentsMap[f.userId] = await getMemberProjectAssignments(
+        workspace.id,
+        f.userId,
+      );
+    }
+  }
 
   return (
     <div className="max-w-2xl">
@@ -46,6 +63,8 @@ export default async function MembersPage({
         workspaceId={workspace.id}
         currentUserId={user.id}
         isManager={isManager}
+        projects={projects}
+        projectAssignments={assignmentsMap}
       />
     </div>
   );

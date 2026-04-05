@@ -25,7 +25,7 @@ export default function InvitePage() {
           Workspace Invitation
         </h1>
         <p className="text-sm text-muted-foreground">
-          You&apos;ve been invited to join a workspace on FreelanceHub.
+          You&apos;ve been invited to join a workspace on FlowDek.
         </p>
       </div>
 

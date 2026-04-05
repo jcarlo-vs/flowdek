@@ -14,8 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/auth/client";
+import { signOut } from "@/lib/actions/auth";
 
 interface TopNavProps {
   userEmail?: string;
@@ -23,12 +22,8 @@ interface TopNavProps {
 }
 
 export function TopNav({ userEmail, userName }: TopNavProps) {
-  const router = useRouter();
-
   async function handleSignOut() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.push("/login");
+    await signOut();
   }
 
   return (
@@ -56,17 +51,17 @@ export function TopNav({ userEmail, userName }: TopNavProps) {
           <User className="h-5 w-5" />
           <span className="sr-only">User menu</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="end" className="min-w-56">
           {(userName || userEmail) && (
             <>
               <DropdownMenuGroup>
                 <DropdownMenuLabel className="font-normal">
-                  <div className="flex flex-col space-y-1">
+                  <div className="flex flex-col gap-1">
                     {userName && (
-                      <p className="text-sm font-medium leading-none">{userName}</p>
+                      <p className="text-sm font-medium">{userName}</p>
                     )}
                     {userEmail && (
-                      <p className="text-xs leading-none text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {userEmail}
                       </p>
                     )}

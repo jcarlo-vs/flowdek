@@ -33,11 +33,11 @@ export function WorkspaceSwitcher({ currentSlug }: { currentSlug?: string }) {
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-muted transition-colors">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary text-xs font-bold">
-          {current ? current.workspace.name.slice(0, 2).toUpperCase() : "FH"}
+          {current ? current.workspace.name.slice(0, 2).toUpperCase() : "FD"}
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium truncate">
-            {current ? current.workspace.name : "FreelanceHub"}
+            {current ? current.workspace.name : "FlowDek"}
           </p>
           {current && (
             <p className="text-xs text-muted-foreground capitalize">{current.role}</p>
@@ -45,7 +45,7 @@ export function WorkspaceSwitcher({ currentSlug }: { currentSlug?: string }) {
         </div>
         <ChevronsUpDown className="h-4 w-4 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-[220px]">
+      <DropdownMenuContent align="start" className="w-55">
         {workspaces.map(({ workspace, role }) => (
           <DropdownMenuItem
             key={workspace.id}

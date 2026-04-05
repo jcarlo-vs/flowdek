@@ -9,9 +9,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FreelanceHub",
+  title: "FlowDek",
   description:
-    "All-in-one platform for managing freelancers — tasks, time tracking, invoicing, and reports.",
+    "All-in-one project management platform for freelancers — track tasks, time, invoices, and team collaboration in one place.",
 };
 
 export default function RootLayout({

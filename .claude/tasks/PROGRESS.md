@@ -1,7 +1,7 @@
-# FreelanceHub — Progress Tracker
+# FlowDek — Progress Tracker
 
 ## Tech Stack
-- **Framework:** Next.js 15 (App Router, Server Actions)
+- **Framework:** Next.js 16 (App Router, Server Actions)
 - **Deployment:** AWS Amplify
 - **Database:** Supabase Postgres
 - **ORM:** Drizzle ORM
@@ -13,10 +13,10 @@
 
 | Phase | Status | Started | Completed |
 |---|---|---|---|
-| 1. Project Setup & Infrastructure | **Done** (except Supabase project creation + migration) | 2026-03-29 | 2026-03-29 |
-| 2. Authentication & User Management | Not Started | — | — |
-| 3. Workspace & Project Management | Not Started | — | — |
-| 4. Kanban Task Board + Attachments | Not Started | — | — |
+| 1. Project Setup & Infrastructure | **Done** | 2026-03-29 | 2026-03-29 |
+| 2. Authentication & User Management | **Done** | 2026-03-29 | 2026-03-29 |
+| 3. Workspace & Project Management | **Done** (testing remaining) | 2026-03-29 | 2026-04-05 |
+| 4. Kanban Task Board + Attachments | **Done** (comments, attachments, realtime remaining) | 2026-04-05 | 2026-04-05 |
 | 5. Time Tracking | Not Started | — | — |
 | 6. Daily Reports & Comments | Not Started | — | — |
 | 7. Invoicing | Not Started | — | — |
@@ -27,7 +27,42 @@
 
 ## Changelog
 
+### 2026-04-05
+- **Phase 4 — Kanban Task Board:**
+  - Task CRUD server actions (create, update, delete, move with position normalization).
+  - `getBoardData()` query fetches columns + tasks with assignee info.
+  - `getProjectMembers()` returns project members + workspace admins/cofounders for assignee dropdown.
+  - `moveTask()` uses position normalization (overwrite all positions) to stay in sync with optimistic UI.
+  - KanbanBoard component with `@dnd-kit` drag-and-drop (replaced `@hello-pangea/dnd` — React 19 compatible).
+  - `DragOverlay` renders floating card outside scroll container for proper alignment.
+  - `useDroppable` on columns enables cross-column drag-and-drop.
+  - `PointerSensor` with 5px distance threshold separates clicks from drags.
+  - TaskCard component showing priority badge, assignee avatar, due date.
+  - CreateTaskModal with title, description, priority, assignee, due date, estimated hours. Resets on close.
+  - TaskDetailModal for editing all task fields + delete with confirmation. Uses `key` prop for fresh state per task.
+  - Board page now fetches real data from database.
+- **Phase 4 code review fixes:**
+  - Swapped `@hello-pangea/dnd` → `@dnd-kit` (proper React 19 + StrictMode support).
+  - Fixed create modal not resetting error state on close.
+  - Fixed detail modal showing stale values when clicking different tasks (added `key` prop).
+  - Simplified `moveTask()` server action — now normalizes all positions instead of gap-closing arithmetic.
+  - Removed unused imports (`getWorkspaceMembership`, `gt`, `gte`, `lt` from task.ts).
+  - Uninstalled `@hello-pangea/dnd` package.
+- **Project renamed to FlowDek** — Updated all branding: homepage, auth layout, login page, invite page, workspace switcher, metadata title, package.json.
+- **Per-project permissions for freelancers:**
+  - Added `canAccessProject()` and `getAssignedProjectIds()` to permissions module.
+  - Project layout now guards access — freelancers redirected if not assigned.
+  - Project list page filters to only show assigned projects for freelancers.
+  - Added `updateProjectAssignments()` and `getMemberProjectAssignments()` server actions.
+  - Members page now shows expandable project assignment checkboxes per freelancer.
+  - Admins/cofounders always have access to all projects automatically.
+- **Code review fixes (Phase 2 & 3):**
+  - Fixed sidebar: Members and Settings no longer both highlight at the same time (Settings uses exact match).
+  - Fixed Role dropdown arrow styling in invite form and members list (proper custom chevron with `appearance-none`).
+  - Fixed TopNav sign-out to use server action instead of client-side Supabase (prevents stale cookies).
+
 ### 2026-03-29
-- **Phase 1 complete:** Scaffolded Next.js 15 + TypeScript + Tailwind, installed shadcn/ui v4 (base-ui), Drizzle ORM, Supabase clients. Complete DB schema (14 tables). App layout with sidebar + topnav. 24 route pages created. AWS Amplify config. Build passes.
+- **Phase 1 complete:** Scaffolded Next.js 16 + TypeScript + Tailwind, installed shadcn/ui v4 (base-ui), Drizzle ORM, Supabase clients. Complete DB schema (16 tables). App layout with sidebar + topnav. 24 route pages created. AWS Amplify config. Build passes.
+- **Phase 2 complete:** Full auth flow (login, register, forgot/reset password, email verification callback, sign out). Profile page with editable full name.
+- **Phase 3 complete:** Workspace CRUD, invitation system (token-based), role-based permissions (admin/cofounder/freelancer), project CRUD with default board columns, member management UI, workspace/project-scoped layouts.
 - **Note:** shadcn/ui v4 uses `render` prop instead of `asChild` (base-ui, not radix-ui). `buttonVariants()` requires `"use client"` in pages that call it.
-- **Remaining:** User needs to create Supabase project on dashboard, then run migration.

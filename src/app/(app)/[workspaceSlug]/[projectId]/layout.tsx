@@ -1,44 +1,41 @@
-"use client";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/auth/server";
+import {
+  getWorkspaceBySlug,
+  getWorkspaceMembership,
+  canAccessProject,
+} from "@/lib/permissions";
+import { ProjectTabs } from "./project-tabs";
 
-import Link from "next/link";
-import { usePathname, useParams } from "next/navigation";
-import { cn } from "@/lib/utils";
-
-export default function ProjectLayout({
+export default async function ProjectLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ workspaceSlug: string; projectId: string }>;
 }) {
-  const pathname = usePathname();
-  const params = useParams();
-  const base = `/${params.workspaceSlug}/${params.projectId}`;
+  const { workspaceSlug, projectId } = await params;
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  const tabs = [
-    { label: "Board", href: `${base}/board` },
-    { label: "Time", href: `${base}/time` },
-    { label: "Reports", href: `${base}/reports` },
-    { label: "Calendar", href: `${base}/calendar` },
-    { label: "Settings", href: `${base}/settings` },
-  ];
+  if (!user) redirect("/login");
+
+  const workspace = await getWorkspaceBySlug(workspaceSlug);
+  if (!workspace) redirect("/workspaces");
+
+  const membership = await getWorkspaceMembership(workspace.id, user.id);
+  if (!membership) redirect("/workspaces");
+
+  const hasAccess = await canAccessProject(membership.role, projectId, user.id);
+  if (!hasAccess) redirect(`/${workspaceSlug}/projects`);
+
+  const basePath = `/${workspaceSlug}/${projectId}`;
 
   return (
     <div>
-      <nav className="mb-6 flex gap-1 rounded-lg bg-muted p-1 w-fit">
-        {tabs.map((tab) => (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            className={cn(
-              "inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-              pathname.startsWith(tab.href)
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </nav>
+      <ProjectTabs basePath={basePath} />
       {children}
     </div>
   );

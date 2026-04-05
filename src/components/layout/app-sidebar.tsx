@@ -44,12 +44,12 @@ export function AppSidebar() {
 
   const workspaceItems = workspaceSlug
     ? [
-        { title: "Dashboard", url: workspaceBase, icon: LayoutDashboard },
+        { title: "Dashboard", url: workspaceBase, icon: LayoutDashboard, exact: true },
         { title: "Projects", url: `${workspaceBase}/projects`, icon: FolderKanban },
         { title: "Invoices", url: `${workspaceBase}/invoices`, icon: Receipt },
         { title: "AI Summaries", url: `${workspaceBase}/summaries`, icon: Sparkles },
         { title: "Members", url: `${workspaceBase}/settings/members`, icon: Users },
-        { title: "Settings", url: `${workspaceBase}/settings`, icon: Settings },
+        { title: "Settings", url: `${workspaceBase}/settings`, icon: Settings, exact: true },
       ]
     : [];
 
@@ -80,7 +80,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       render={<Link href={item.url} />}
                       isActive={
-                        item.url === workspaceBase
+                        item.exact
                           ? pathname === item.url
                           : pathname.startsWith(item.url)
                       }
