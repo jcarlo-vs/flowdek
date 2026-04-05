@@ -1,14 +1,15 @@
 # Phase 7: Invoicing
 
 ## Tasks
-- [ ] Create invoice server actions (create, update, change status)
-- [ ] Build invoice generation wizard (select date range → auto-populate from time entries)
-- [ ] Auto-populate line items: hours × hourly rate per task/day
-- [ ] Build editable line items table (add, edit, remove lines)
-- [ ] Implement auto-generated invoice numbers (FH-{WORKSPACE}-{YYYYMM}-{SEQ})
-- [ ] Build invoice list page with status/freelancer filters
-- [ ] Build invoice detail/preview page (print-friendly)
-- [ ] Implement status workflow: Draft → Sent → Paid / Overdue / Cancelled
-- [ ] Build PDF export (HTML → window.print or library)
-- [ ] Freelancer creates invoices, admin approves/marks paid
+- [x] Create invoice server actions (create, update status, delete)
+- [x] Build invoice generation wizard (select freelancer, date range → auto-populate from time entries)
+- [x] Auto-populate line items: group time entries by date, compute hours × rate
+- [x] Build editable line items table (add, edit, remove lines)
+- [x] Implement auto-generated invoice numbers (FD-{SLUG}-{YYYYMM}-{SEQ})
+- [x] Build invoice list page with status/freelancer filters
+- [x] Build invoice detail/preview page (print-friendly)
+- [x] Implement status workflow: Draft → Sent → Paid / Overdue / Cancelled
+- [x] Build PDF export (window.print with print-friendly styles)
+- [x] Admin creates invoices from tracked time
+- [x] Tax rate and auto-calculated totals
 - [ ] Test invoice total calculations

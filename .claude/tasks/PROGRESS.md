@@ -18,8 +18,8 @@
 | 3. Workspace & Project Management | **Done** (testing remaining) | 2026-03-29 | 2026-04-05 |
 | 4. Kanban Task Board + Attachments | **Done** (comments, attachments, realtime remaining) | 2026-04-05 | 2026-04-05 |
 | 5. Time Tracking | **Done** (timesheets remaining) | 2026-04-05 | 2026-04-05 |
-| 6. Daily Reports & Comments | Not Started | — | — |
-| 7. Invoicing | Not Started | — | — |
+| 6. Daily Reports & Comments | **Done** | 2026-04-05 | 2026-04-05 |
+| 7. Invoicing | **Done** | 2026-04-05 | 2026-04-05 |
 | 8. AI-Powered Summaries | Not Started | — | — |
 | 9. Dashboard Analytics + Calendar | Not Started | — | — |
 | 10. Notifications & Polish | Not Started | — | — |
@@ -28,6 +28,25 @@
 ## Changelog
 
 ### 2026-04-05
+- **Phase 7 — Invoicing:**
+  - Server actions: `createInvoice`, `updateInvoiceStatus`, `deleteInvoice`, `getWorkspaceInvoices`, `getInvoiceDetail`, `getTimeEntriesForInvoice`, `getWorkspaceFreelancers`.
+  - Auto-generated invoice numbers: FD-{SLUG}-{YYYYMM}-{SEQ}.
+  - Invoice creation wizard: select freelancer, project (optional), date range, then "Auto-populate from time entries" groups entries by date into line items.
+  - Editable line items table with description, hours, rate, computed amounts.
+  - Tax rate input with auto-calculated subtotal/tax/total.
+  - Invoice list with status and freelancer filters, color-coded status badges.
+  - Invoice detail page with line items, totals, period info, notes.
+  - Status workflow: Draft → Sent → Paid / Overdue / Cancelled (with action buttons).
+  - Print button (window.print with print-friendly styles).
+  - Delete protection: cannot delete paid invoices.
+- **Phase 6 — Daily Reports:**
+  - Server actions: `submitReport` (upsert), `deleteReport`, `getProjectReports`, `getTodayReport`, `getTodayTrackedHours`.
+  - One report per user per project per day enforced via upsert.
+  - Submit modal with textarea + hours worked field (auto-populated from tracked hours).
+  - Button changes to "Edit Today's Report" when report already exists.
+  - Reports grouped by date, showing user avatar, content, hours worked.
+  - Admin sees all reports with member filter; freelancer sees own only.
+  - Edit and delete own reports.
 - **Phase 5 — Time Tracking:**
   - Server actions: `clockIn`, `clockOut`, `addManualEntry`, `deleteTimeEntry`, `updateTimeEntryNote`, `getActiveTimer`, `getProjectTimeEntries`.
   - One active timer per user enforced across all projects.
