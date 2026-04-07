@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, User } from "lucide-react";
+import { User } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { buttonVariants } from "@/components/ui/button";
+import { NotificationBell } from "./notification-bell";
 import { Separator } from "@/components/ui/separator";
 import {
   DropdownMenu,
@@ -37,13 +38,7 @@ export function TopNav({ userEmail, userName, userId }: TopNavProps) {
 
       {userId && <ActiveTimer userId={userId} />}
 
-      <Link
-        href="/notifications"
-        className={buttonVariants({ variant: "ghost", size: "icon" })}
-      >
-        <Bell className="h-5 w-5" />
-        <span className="sr-only">Notifications</span>
-      </Link>
+      {userId && <NotificationBell userId={userId} />}
 
       <DropdownMenu>
         <DropdownMenuTrigger

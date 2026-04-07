@@ -12,6 +12,7 @@ import {
 } from "@/lib/db/schema";
 import { eq, and, asc, sql } from "drizzle-orm";
 import { z } from "zod/v4";
+import { notifyTaskAssigned } from "@/lib/actions/notification";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -178,6 +179,24 @@ export async function createTask(
       estimatedHours: parsed.data.estimatedHours || null,
     })
     .returning();
+
+  // Notify assignee (if not self-assigning)
+  if (parsed.data.assigneeId && parsed.data.assigneeId !== user.id) {
+    const [project] = await db
+      .select({ workspaceId: projects.workspaceId })
+      .from(projects)
+      .where(eq(projects.id, projectId))
+      .limit(1);
+
+    if (project) {
+      notifyTaskAssigned(
+        parsed.data.assigneeId,
+        project.workspaceId,
+        parsed.data.title,
+        "",
+      ).catch(() => {});
+    }
+  }
 
   return { success: true, taskId: task.id };
 }

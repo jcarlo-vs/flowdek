@@ -17,6 +17,7 @@ import {
   getWorkspaceMembership,
   canManageInvoices,
 } from "@/lib/permissions";
+import { notifyInvoiceStatusChanged } from "@/lib/actions/notification";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -49,13 +50,20 @@ async function generateInvoiceNumber(workspaceId: string): Promise<string> {
   const now = new Date();
   const month = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}`;
 
+  // Count invoices in the same month for this workspace
+  const monthPrefix = `FD-${prefix}-${month}-`;
   const [count] = await db
     .select({ count: sql<number>`count(*)` })
     .from(invoices)
-    .where(eq(invoices.workspaceId, workspaceId));
+    .where(
+      and(
+        eq(invoices.workspaceId, workspaceId),
+        sql`${invoices.invoiceNumber} LIKE ${monthPrefix + '%'}`,
+      ),
+    );
 
   const seq = String((count?.count ?? 0) + 1).padStart(3, "0");
-  return `FD-${prefix}-${month}-${seq}`;
+  return `${monthPrefix}${seq}`;
 }
 
 // ─── Queries ────────────────────────────────────────────────────────────────
@@ -304,6 +312,17 @@ export async function updateInvoiceStatus(
   }
 
   await db.update(invoices).set(updateData).where(eq(invoices.id, invoiceId));
+
+  // Notify the freelancer about status change
+  if (invoice.freelancerId) {
+    notifyInvoiceStatusChanged(
+      invoice.freelancerId,
+      invoice.workspaceId,
+      invoice.invoiceNumber,
+      status,
+      "",
+    ).catch(() => {});
+  }
 
   return { success: true };
 }

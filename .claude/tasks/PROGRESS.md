@@ -21,13 +21,29 @@
 | 6. Daily Reports & Comments | **Done** | 2026-04-05 | 2026-04-05 |
 | 7. Invoicing | **Done** | 2026-04-05 | 2026-04-05 |
 | 8. AI-Powered Summaries | Not Started | — | — |
-| 9. Dashboard Analytics + Calendar | Not Started | — | — |
-| 10. Notifications & Polish | Not Started | — | — |
+| 9. Dashboard Analytics + Calendar | **Done** | 2026-04-05 | 2026-04-05 |
+| 10. Notifications & Polish | **Done** (activity log, polish remaining) | 2026-04-05 | 2026-04-05 |
 | 11. Testing & Deployment | Not Started | — | — |
 
 ## Changelog
 
 ### 2026-04-05
+- **Phase 10 — Notifications:**
+  - Server actions: `createNotification`, `markAsRead`, `markAllAsRead`, `getUnreadCount`, `getUserNotifications`.
+  - Helper functions: `notifyTaskAssigned`, `notifyInvoiceStatusChanged`, `notifyInvite`.
+  - NotificationBell component in TopNav with unread count badge (red dot, polls every 30s).
+  - Notifications page: full list with type icons, time ago, mark read (blue dot), mark all read button.
+  - Clickable notifications with link navigation + auto-mark-read on click.
+  - Triggers wired into: task creation (assignee notification), invoice status change (freelancer notification).
+- **Phase 9 — Dashboard Analytics + Calendar:**
+  - Dashboard queries: `getDashboardStats`, `getWeeklyHours`, `getTasksByStatus`, `getTopContributors`, `getCalendarEvents`.
+  - Enhanced workspace dashboard: 6 stat cards (hours, tasks, projects, members, pending invoices, revenue), admin-only financial cards.
+  - Weekly Hours bar chart (recharts, last 8 weeks).
+  - Tasks by Status pie chart with color legend.
+  - Top Contributors progress bars (this month).
+  - Calendar view: FullCalendar with tasks (color-coded by priority) + time entries.
+  - Dark theme calendar styling, month/week toggle, event legend.
+  - TypeScript tooltip formatter fix for recharts.
 - **Phase 7 — Invoicing:**
   - Server actions: `createInvoice`, `updateInvoiceStatus`, `deleteInvoice`, `getWorkspaceInvoices`, `getInvoiceDetail`, `getTimeEntriesForInvoice`, `getWorkspaceFreelancers`.
   - Auto-generated invoice numbers: FD-{SLUG}-{YYYYMM}-{SEQ}.

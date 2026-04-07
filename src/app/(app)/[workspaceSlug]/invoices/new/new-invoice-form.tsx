@@ -92,7 +92,8 @@ export function NewInvoiceForm({
     // Group by date
     const byDate = new Map<string, { totalMin: number; notes: string[] }>();
     for (const entry of entries) {
-      const dateKey = entry.clockIn.toLocaleDateString("en-US", {
+      const clockInDate = new Date(entry.clockIn);
+      const dateKey = clockInDate.toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
       });

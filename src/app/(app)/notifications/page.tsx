@@ -1,10 +1,20 @@
-export default function NotificationsPage() {
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/auth/server";
+import { getUserNotifications } from "@/lib/actions/notification";
+import { NotificationsClient } from "./notifications-client";
+
+export default async function NotificationsPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const notificationsList = await getUserNotifications(user.id);
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-6">Notifications</h1>
-      <p className="text-muted-foreground text-center py-12">
-        No notifications yet.
-      </p>
+    <div className="max-w-2xl">
+      <NotificationsClient notifications={notificationsList} />
     </div>
   );
 }
